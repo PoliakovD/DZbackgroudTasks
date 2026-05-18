@@ -1,9 +1,9 @@
 ﻿using DZbackgroudTasks.Models;
 
-namespace DZbackgroudTasks.BackgroundWorkers;
+namespace DZbackgroudTasks.Services;
 
 public interface IImageProcessingQueue
 {
-    ValueTask QueueJobAsync(ImageProcessingJob job);
-    ValueTask DequeueJobAsync(CancellationToken token);
+    ValueTask AddJobAsync(ImageProcessingJob job,CancellationToken stoppingToken);
+    Task<ImageProcessingJob> DequeueJobAsync(CancellationToken token);
 }
